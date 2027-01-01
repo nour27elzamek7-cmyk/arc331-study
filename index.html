@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARC331 — تاريخ ونظريات العمارة 3 | دليل المذاكرة التفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Topbar -->
+    <header class="mobile-header">
+      <button id="menuToggle" class="icon-btn" aria-label="القائمة">☰</button>
+      <div class="mobile-title">ARC331 — تاريخ ونظريات العمارة 3</div>
+      <button id="themeToggleMobile" class="icon-btn" aria-label="تبديل المظهر">🌓</button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="course-badge">ARC331 • جامعة بورسعيد</div>
+        <h1>تاريخ ونظريات العمارة 3</h1>
+        <p class="prof-name">أ.م.د. دينا سامي نعمان</p>
+        <div class="sidebar-controls">
+          <button id="themeToggle" class="ctrl-btn" title="تبديل الوضع الليلي/النهاري">🌓 المظهر</button>
+          <button id="blindCaptionsBtn" class="ctrl-btn" title="إخفاء أسماء الصور لاختبار نفسك">👁️ إخفاء أسماء الصور</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="ابحث في المحاضرات أو المعماريين..." />
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav">
+        <!-- Populated by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-label">
+          <span>تقدم المذاكرة</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="main-content">
+      <!-- Top Mode Switcher -->
+      <div class="top-toolbar">
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="lectures">📖 المحاضرات الكاملة (بالنص والصور)</button>
+          <button class="mode-tab" data-mode="underlined">⭐ العناوين اللي تحتها خط (مهم للامتحان)</button>
+          <button class="mode-tab" data-mode="quizbank">📝 بنك الأسئلة والامتحان التفاعلي</button>
+        </div>
+        <div class="toolbar-actions">
+          <label class="toggle-pill">
+            <input type="checkbox" id="highlightUnderlinedToggle" checked />
+            <span>تمييز العناوين اللي تحتها خط</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Dynamic View Container -->
+      <div id="viewContainer" class="view-container">
+        <!-- Rendered by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="إغلاق">✕</button>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
